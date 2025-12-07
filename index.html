@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#007BFF">
+
+    <title>MyPT - Personal Focus</title>
+    <style>
+        :root {
+            --primary: #007BFF;
+            --bg: #ffffff;
+            --panel: #f4f6f8;
+            --text: #000000;
+            --border: #e0e0e0;
+            --modal-bg: rgba(0,0,0,0.5);
+        }
+
+        [data-theme="dark"] {
+            --primary: #4da3ff;
+            --bg: #000000;
+            --panel: #111111;
+            --text: #ffffff;
+            --border: #333333;
+            --modal-bg: rgba(255,255,255,0.1);
+        }
+
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: var(--bg); 
+            color: var(--text); 
+            margin: 0; 
+            padding: 0; 
+            transition: 0.3s;
+            /* Prevent pull-to-refresh on mobile for app-like feel */
+            overscroll-behavior-y: none; 
+        }
+        .container { max-width: 500px; margin: 0 auto; padding: 20px; padding-bottom: 80px; }
+
+        /* Header & Controls */
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-top: 10px; }
+        .app-title { font-size: 1.5em; font-weight: bold; color: var(--primary); }
+        .controls button { background: none; border: 1px solid var(--border); color: var(--text); padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-left: 5px; }
+
+        /* Section Styles */
+        .section { background: var(--panel); padding: 15px; border-radius: 12px; margin-bottom: 15px; border: 1px solid var(--border); }
+        h3 { margin-top: 0; color: var(--primary); font-size: 1.1em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+
+        /* Insights */
+        .total-time { font-size: 2.5em; font-weight: bold; text-align: center; display: block; margin: 10px 0; }
+        .stat-label { text-align: center; color: var(--text); opacity: 0.7; font-size: 0.9em; }
+
+        /* Subjects */
+        .input-group { display: flex; gap: 10px; margin-bottom: 15px; }
+        input { flex: 1; padding: 10px; border: 1px solid var(--border); border-radius: 8px; outline: none; background: var(--bg); color: var(--text); }
+        button.add-btn { background: var(--primary); color: white; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        
+        .subject-item { background: var(--bg); padding: 12px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); }
+        .sub-info { display: flex; flex-direction: column; }
+        .sub-name { font-weight: 600; font-size: 1.1em; }
+        .sub-time { font-size: 0.9em; opacity: 0.8; font-family: monospace; }
+        .timer-btn { background: var(--bg); border: 2px solid var(--primary); color: var(--primary); padding: 6px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        .timer-btn:hover { background: var(--primary); color: white; }
+        .delete-btn { color: #ff4d4d; cursor: pointer; margin-left: 8px; font-size: 1.2em; }
+
+        /* To-Do List */
+        .todo-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+        .todo-item.completed span { text-decoration: line-through; opacity: 0.5; }
+        .checkbox { width: 18px; height: 18px; accent-color: var(--primary); }
+
+        /* Calendar */
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+        .cal-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: var(--bg); border-radius: 5px; font-size: 0.8em; border: 1px solid var(--border); cursor: pointer; position: relative;}
+        .cal-day:hover { border-color: var(--primary); }
+        .cal-day.studied { background: var(--primary); color: white; border-color: var(--primary); }
+        .cal-day.today { border: 2px solid var(--text); font-weight: bold; }
+
+        /* Footer Credit */
+        .footer { text-align: center; margin-top: 30px; font-size: 0.85em; opacity: 0.6; font-family: monospace; padding-bottom: 20px;}
+
+        /* --- MODAL (History Details) --- */
+        #historyModal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--modal-bg); z-index: 1000; justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: var(--panel); padding: 20px; border-radius: 12px; width: 85%; max-width: 350px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); border: 1px solid var(--border);
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        .modal-title { font-weight: bold; font-size: 1.2em; color: var(--primary); }
+        .close-btn { cursor: pointer; font-size: 1.5em; line-height: 1; }
+        .history-list { max-height: 300px; overflow-y: auto; }
+        .history-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.9em; }
+
+        /* --- FOCUS MODE OVERLAY --- */
+        #focusOverlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: black; color: white;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 999; transform: translateY(100%); transition: transform 0.3s ease-in-out;
+        }
+        #focusOverlay.active { transform: translateY(0); }
+        
+        .focus-status { font-size: 1.2em; opacity: 0.7; margin-bottom: 20px; letter-spacing: 1px; }
+        .focus-timer { font-size: 5em; font-weight: 300; font-family: monospace; margin-bottom: 30px; }
+        .focus-sub-info { display: flex; gap: 30px; margin-bottom: 50px; text-align: center; }
+        .focus-sub-info div span { display: block; font-size: 0.8em; opacity: 0.6; }
+        .focus-sub-info div strong { font-size: 1.2em; }
+        .focus-pause-btn {
+            width: 80px; height: 80px; background: #333; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid #555;
+        }
+        .focus-pause-icon { width: 25px; height: 25px; background: white; border-radius: 3px; }
+
+    </style>
+</head>
+<body data-theme="light">
+
+<div class="container">
+    <div class="header">
+        <div class="app-title" data-lang="appTitle">MyPT</div>
+        <div class="controls">
+            <button onclick="toggleLang()" id="langBtn">BN</button>
+            <button onclick="toggleTheme()" id="themeBtn">🌙</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3 data-lang="insightsTitle">Insights</h3>
+        <div class="stat-label" data-lang="todayTotal">Total Study Today</div>
+        <div class="total-time" id="totalTimeDisplay">00:00:00</div>
+    </div>
+
+    <div class="section">
+        <h3 data-lang="subjectsTitle">Subjects</h3>
+        <div class="input-group">
+            <input type="text" id="subjectInput" placeholder="Enter Subject Name">
+            <button class="add-btn" onclick="addSubject()">+</button>
+        </div>
+        <div id="subjectList"></div>
+    </div>
+
+    <div class="section">
+        <h3 data-lang="todoTitle">To-Do List</h3>
+        <div class="input-group">
+            <input type="text" id="todoInput" placeholder="Add a task...">
+            <button class="add-btn" onclick="addTodo()">+</button>
+        </div>
+        <div id="todoList"></div>
+    </div>
+
+    <div class="section">
+        <h3 data-lang="calendarTitle">Monthly Log</h3>
+        <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+
+    <div class="footer">
+        Developed by <span style="color:var(--primary); font-weight:bold;">Mamun.Dev</span>
+    </div>
+</div>
+
+<div id="historyModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <span class="modal-title" id="modalDateTitle">Date</span>
+            <span class="close-btn" onclick="closeModal()">×</span>
+        </div>
+        <div id="modalHistoryList" class="history-list">
+            </div>
+        <div style="text-align:center; margin-top:15px; opacity:0.6; font-size:0.8em;" data-lang="historyNote">
+            Details of study time
+        </div>
+    </div>
+</div>
+
+<div id="focusOverlay">
+    <div class="focus-status" data-lang="focusing">Focusing</div>
+    <div class="focus-timer" id="focusTimerDisplay">00:00:00</div>
+    <div class="focus-sub-info">
+        <div><span id="focusSubjectName">Subject</span><strong id="focusSubjectTime">00:00:00</strong></div>
+        <div><span data-lang="today">Today</span><strong id="focusTotalTime">00:00:00</strong></div>
+    </div>
+    <div class="focus-pause-btn" onclick="stopTimer()"><div class="focus-pause-icon"></div></div>
+</div>
+
+<script>
+    // --- LANGUAGE DATA ---
+    const langData = {
+        en: {
+            appTitle: "MyPT", insightsTitle: "Insights", todayTotal: "Total Study Today",
+            subjectsTitle: "Subjects", todoTitle: "To-Do List", calendarTitle: "Monthly Log",
+            focusing: "Focusing", today: "Today", placeholderSub: "Enter Subject Name", 
+            placeholderTodo: "Add a task...", noData: "No study data for this day.", historyNote: "Details of study time"
+        },
+        bn: {
+            appTitle: "MyPT", insightsTitle: "পরিসংখ্যান", todayTotal: "আজকের মোট পড়া",
+            subjectsTitle: "বিষয়সমূহ", todoTitle: "কাজের তালিকা", calendarTitle: "মাসিক ক্যালেন্ডার",
+            focusing: "ফোকাস মোড", today: "আজকে", placeholderSub: "বিষয়ের নাম লিখুন", 
+            placeholderTodo: "নতুন কাজ লিখুন...", noData: "এই দিনে কোনো পড়া হয়নি।", historyNote: "পড়ার বিস্তারিত সময়"
+        }
+    };
+    let currentLang = localStorage.getItem('myApp_lang') || 'en';
+
+    // --- STATE ---
+    let subjects = JSON.parse(localStorage.getItem('myApp_subjects')) || [];
+    let todos = JSON.parse(localStorage.getItem('myApp_todos')) || [];
+    let dailyLogs = JSON.parse(localStorage.getItem('myApp_logs')) || {}; 
+    let studyHistory = JSON.parse(localStorage.getItem('myApp_history')) || {}; 
+
+    let activeInterval = null;
+    let activeSubjectId = null;
+    const todayStr = new Date().toISOString().split('T')[0];
+
+    // --- INIT ---
+    function init() {
+        applyTheme();
+        applyLanguage();
+        renderSubjects();
+        renderTodos();
+        renderCalendar();
+        updateDisplay();
+    }
+
+    // --- THEME & LANG ---
+    function toggleTheme() {
+        const body = document.body;
+        const newTheme = body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('myApp_theme', newTheme);
+        document.getElementById('themeBtn').innerText = newTheme === 'light' ? '🌙' : '☀️';
+    }
+    function applyTheme() {
+        const savedTheme = localStorage.getItem('myApp_theme') || 'light';
+        document.body.setAttribute('data-theme', savedTheme);
+        document.getElementById('themeBtn').innerText = savedTheme === 'light' ? '🌙' : '☀️';
+    }
+    function toggleLang() {
+        currentLang = currentLang === 'en' ? 'bn' : 'en';
+        localStorage.setItem('myApp_lang', currentLang);
+        applyLanguage();
+    }
+    function applyLanguage() {
+        const data = langData[currentLang];
+        document.querySelectorAll('[data-lang]').forEach(el => {
+            const key = el.getAttribute('data-lang');
+            if(data[key]) el.innerText = data[key];
+        });
+        document.getElementById('subjectInput').placeholder = data.placeholderSub;
+        document.getElementById('todoInput').placeholder = data.placeholderTodo;
+        document.getElementById('langBtn').innerText = currentLang === 'en' ? 'BN' : 'EN';
+    }
+
+    // --- TIMER & DATA TRACKING ---
+    function startTimer(id) {
+        if (activeSubjectId) stopTimer();
+        activeSubjectId = id;
+        document.getElementById('focusOverlay').classList.add('active');
+        updateFocusUI(id);
+
+        activeInterval = setInterval(() => {
+            const subject = subjects.find(s => s.id === id);
+            subject.todaySeconds++;
+            if (!dailyLogs[todayStr]) dailyLogs[todayStr] = 0;
+            dailyLogs[todayStr]++;
+            if (!studyHistory[todayStr]) studyHistory[todayStr] = {};
+            if (!studyHistory[todayStr][id]) studyHistory[todayStr][id] = 0;
+            studyHistory[todayStr][id]++;
+
+            saveData();
+            updateDisplay();
+            updateFocusUI(id);
+        }, 1000);
+    }
+
+    function stopTimer() {
+        clearInterval(activeInterval);
+        activeSubjectId = null;
+        activeInterval = null;
+        document.getElementById('focusOverlay').classList.remove('active');
+        renderSubjects();
+        renderCalendar();
+    }
+
+    function updateFocusUI(id) {
+        const subject = subjects.find(s => s.id === id);
+        const totalToday = dailyLogs[todayStr] || 0;
+        document.getElementById('focusTimerDisplay').innerText = formatTime(subject.todaySeconds);
+        document.getElementById('focusSubjectName').innerText = subject.name;
+        document.getElementById('focusSubjectTime').innerText = formatTime(subject.todaySeconds);
+        document.getElementById('focusTotalTime').innerText = formatTime(totalToday);
+    }
+
+    // --- CALENDAR & HISTORY MODAL ---
+    function renderCalendar() {
+        const grid = document.getElementById('calendarGrid');
+        grid.innerHTML = '';
+        const date = new Date();
+        const daysInMonth = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+        
+        for (let i = 1; i <= daysInMonth; i++) {
+            const dStr = `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+            const hasStudied = dailyLogs[dStr] && dailyLogs[dStr] > 60;
+            const isToday = i === date.getDate();
+            
+            grid.innerHTML += `
+                <div class="cal-day ${hasStudied?'studied':''} ${isToday?'today':''}" onclick="showHistory('${dStr}')">
+                    ${i}
+                </div>`;
+        }
+    }
+
+    function showHistory(dateStr) {
+        const modal = document.getElementById('historyModal');
+        const list = document.getElementById('modalHistoryList');
+        const title = document.getElementById('modalDateTitle');
+        title.innerText = dateStr;
+        list.innerHTML = '';
+        
+        const dayData = studyHistory[dateStr];
+        
+        if (!dayData) {
+            list.innerHTML = `<div style="text-align:center; padding:20px; color:gray;">${langData[currentLang].noData}</div>`;
+        } else {
+            let hasData = false;
+            for (const [subId, seconds] of Object.entries(dayData)) {
+                if(seconds > 0) {
+                    hasData = true;
+                    const sub = subjects.find(s => s.id == subId); 
+                    const name = sub ? sub.name : "Unknown";
+                    list.innerHTML += `
+                        <div class="history-item">
+                            <span>${name}</span>
+                            <strong>${formatTime(seconds)}</strong>
+                        </div>`;
+                }
+            }
+            if(!hasData) list.innerHTML = `<div style="text-align:center;">${langData[currentLang].noData}</div>`;
+        }
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('historyModal').style.display = 'none';
+    }
+    window.onclick = function(event) {
+        if (event.target == document.getElementById('historyModal')) closeModal();
+    }
+
+    // --- CRUD ---
+    function addSubject() {
+        const name = document.getElementById('subjectInput').value;
+        if (!name) return;
+        subjects.push({ id: Date.now(), name: name, todaySeconds: 0 });
+        saveData(); renderSubjects();
+        document.getElementById('subjectInput').value = '';
+    }
+
+    function deleteSubject(id) {
+        if(confirm(currentLang === 'en' ? 'Delete subject?' : 'সাবজেক্ট ডিলিট করবেন?')) {
+            if (activeSubjectId === id) stopTimer();
+            subjects = subjects.filter(s => s.id !== id);
+            saveData(); renderSubjects();
+        }
+    }
+
+    function addTodo() {
+        const text = document.getElementById('todoInput').value;
+        if (!text) return;
+        todos.push({ text: text, completed: false });
+        saveData(); renderTodos();
+        document.getElementById('todoInput').value = '';
+    }
+
+    function toggleTodo(index) {
+        todos[index].completed = !todos[index].completed;
+        saveData(); renderTodos();
+    }
+
+    function deleteTodo(index) {
+        todos.splice(index, 1);
+        saveData(); renderTodos();
+    }
+
+    function renderSubjects() {
+        const list = document.getElementById('subjectList');
+        list.innerHTML = '';
+        subjects.forEach(sub => {
+            list.innerHTML += `
+                <div class="subject-item">
+                    <div class="sub-info">
+                        <span class="sub-name">${sub.name}</span>
+                        <span class="sub-time">${formatTime(sub.todaySeconds)}</span>
+                    </div>
+                    <div>
+                        <button class="timer-btn" onclick="startTimer(${sub.id})">START</button>
+                        <span class="delete-btn" onclick="deleteSubject(${sub.id})">×</span>
+                    </div>
+                </div>`;
+        });
+    }
+
+    function renderTodos() {
+        const list = document.getElementById('todoList');
+        list.innerHTML = '';
+        todos.forEach((todo, index) => {
+            list.innerHTML += `
+                <div class="todo-item ${todo.completed ? 'completed' : ''}">
+                    <input type="checkbox" class="checkbox" ${todo.completed ? 'checked' : ''} onclick="toggleTodo(${index})">
+                    <span style="flex:1">${todo.text}</span>
+                    <span class="delete-btn" onclick="deleteTodo(${index})">×</span>
+                </div>`;
+        });
+    }
+
+    function updateDisplay() {
+        const total = dailyLogs[todayStr] || 0;
+        document.getElementById('totalTimeDisplay').innerText = formatTime(total);
+    }
+
+    function formatTime(s) {
+        const h = Math.floor(s / 3600).toString().padStart(2, '0');
+        const m = Math.floor((s % 3600) / 60).toString().padStart(2, '0');
+        const sec = (s % 60).toString().padStart(2, '0');
+        return `${h}:${m}:${sec}`;
+    }
+
+    function saveData() {
+        localStorage.setItem('myApp_subjects', JSON.stringify(subjects));
+        localStorage.setItem('myApp_todos', JSON.stringify(todos));
+        localStorage.setItem('myApp_logs', JSON.stringify(dailyLogs));
+        localStorage.setItem('myApp_history', JSON.stringify(studyHistory));
+    }
+
+    init();
+</script>
+
+</body>
+</html>
