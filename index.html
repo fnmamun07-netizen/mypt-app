@@ -8,436 +8,617 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#007BFF">
+    <meta name="description" content="Personal Study Tracker by Mamun.Dev">
 
-    <title>MyPT - Personal Focus</title>
+    <link rel="icon" href="https://img.icons8.com/fluency/96/bullish.png">
+    <link rel="apple-touch-icon" href="https://img.icons8.com/fluency/96/bullish.png">
+
+    <title>Mad Focus V2.5</title>
+    
     <style>
         :root {
             --primary: #007BFF;
-            --bg: #ffffff;
-            --panel: #f4f6f8;
-            --text: #000000;
-            --border: #e0e0e0;
-            --modal-bg: rgba(0,0,0,0.5);
+            --primary-dim: #e6f2ff;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --text-light: #95a5a6;
+            --border: #eef2f5;
+            --shadow: 0 4px 20px rgba(0,0,0,0.05);
+            --radius: 16px;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f1c40f;
+            --menu-bg: #ffffff;
         }
 
         [data-theme="dark"] {
             --primary: #4da3ff;
-            --bg: #000000;
-            --panel: #111111;
-            --text: #ffffff;
-            --border: #333333;
-            --modal-bg: rgba(255,255,255,0.1);
+            --primary-dim: #1a2634;
+            --bg: #121212;
+            --card-bg: #1e1e1e;
+            --text: #ecf0f1;
+            --text-light: #7f8c8d;
+            --border: #2c3e50;
+            --shadow: 0 4px 20px rgba(0,0,0,0.3);
+            --menu-bg: #2d3436;
         }
 
+        * { box-sizing: border-box; outline: none; -webkit-tap-highlight-color: transparent; }
         body { 
-            font-family: 'Segoe UI', sans-serif; 
-            background: var(--bg); 
-            color: var(--text); 
-            margin: 0; 
-            padding: 0; 
-            transition: 0.3s;
-            /* Prevent pull-to-refresh on mobile for app-like feel */
-            overscroll-behavior-y: none; 
+            font-family: 'Segoe UI', system-ui, sans-serif; 
+            background: var(--bg); color: var(--text); 
+            margin: 0; padding: 0; transition: 0.3s; 
+            overscroll-behavior-y: none; user-select: none;
         }
-        .container { max-width: 500px; margin: 0 auto; padding: 20px; padding-bottom: 80px; }
-
-        /* Header & Controls */
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-top: 10px; }
-        .app-title { font-size: 1.5em; font-weight: bold; color: var(--primary); }
-        .controls button { background: none; border: 1px solid var(--border); color: var(--text); padding: 5px 10px; border-radius: 5px; cursor: pointer; margin-left: 5px; }
-
-        /* Section Styles */
-        .section { background: var(--panel); padding: 15px; border-radius: 12px; margin-bottom: 15px; border: 1px solid var(--border); }
-        h3 { margin-top: 0; color: var(--primary); font-size: 1.1em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-
-        /* Insights */
-        .total-time { font-size: 2.5em; font-weight: bold; text-align: center; display: block; margin: 10px 0; }
-        .stat-label { text-align: center; color: var(--text); opacity: 0.7; font-size: 0.9em; }
-
-        /* Subjects */
-        .input-group { display: flex; gap: 10px; margin-bottom: 15px; }
-        input { flex: 1; padding: 10px; border: 1px solid var(--border); border-radius: 8px; outline: none; background: var(--bg); color: var(--text); }
-        button.add-btn { background: var(--primary); color: white; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; }
         
-        .subject-item { background: var(--bg); padding: 12px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); }
-        .sub-info { display: flex; flex-direction: column; }
-        .sub-name { font-weight: 600; font-size: 1.1em; }
-        .sub-time { font-size: 0.9em; opacity: 0.8; font-family: monospace; }
-        .timer-btn { background: var(--bg); border: 2px solid var(--primary); color: var(--primary); padding: 6px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: 0.2s; }
-        .timer-btn:hover { background: var(--primary); color: white; }
-        .delete-btn { color: #ff4d4d; cursor: pointer; margin-left: 8px; font-size: 1.2em; }
+        .container { max-width: 500px; margin: 0 auto; padding: 20px; padding-bottom: 100px; position: relative; z-index: 1; }
 
-        /* To-Do List */
-        .todo-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
-        .todo-item.completed span { text-decoration: line-through; opacity: 0.5; }
-        .checkbox { width: 18px; height: 18px; accent-color: var(--primary); }
+        /* --- HEADER --- */
+        .header { display: flex; align-items: center; margin-bottom: 25px; padding-top: 10px; position: relative; gap: 12px; }
+        
+        /* ✅ LOGO STYLE */
+        .app-logo { width: 40px; height: 40px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+        
+        .brand { display: flex; flex-direction: column; margin-right: auto; }
+        .app-title { font-size: 1.4em; font-weight: 800; color: var(--primary); letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.1; }
+        .version { font-size: 0.7em; color: var(--text-light); font-weight: 500; }
+        
+        .menu-btn { font-size: 1.5em; background: var(--card-bg); border: none; color: var(--text); cursor: pointer; width: 40px; height: 40px; border-radius: 50%; box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; }
 
-        /* Calendar */
-        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
-        .cal-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: var(--bg); border-radius: 5px; font-size: 0.8em; border: 1px solid var(--border); cursor: pointer; position: relative;}
-        .cal-day:hover { border-color: var(--primary); }
-        .cal-day.studied { background: var(--primary); color: white; border-color: var(--primary); }
-        .cal-day.today { border: 2px solid var(--text); font-weight: bold; }
-
-        /* Footer Credit */
-        .footer { text-align: center; margin-top: 30px; font-size: 0.85em; opacity: 0.6; font-family: monospace; padding-bottom: 20px;}
-
-        /* --- MODAL (History Details) --- */
-        #historyModal {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--modal-bg); z-index: 1000; justify-content: center; align-items: center;
+        /* Dropdown */
+        .dropdown-menu {
+            display: none; position: absolute; top: 60px; right: 0; 
+            background: var(--menu-bg); border-radius: 12px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
+            width: 220px; z-index: 1001; border: 1px solid var(--border); overflow: hidden;
         }
-        .modal-content {
-            background: var(--panel); padding: 20px; border-radius: 12px; width: 85%; max-width: 350px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3); border: 1px solid var(--border);
-        }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-        .modal-title { font-weight: bold; font-size: 1.2em; color: var(--primary); }
-        .close-btn { cursor: pointer; font-size: 1.5em; line-height: 1; }
-        .history-list { max-height: 300px; overflow-y: auto; }
-        .history-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.9em; }
+        .dropdown-menu.show { display: block; animation: slideDown 0.2s; }
+        .menu-item { padding: 14px 20px; border-bottom: 1px solid var(--border); cursor: pointer; display: flex; align-items: center; gap: 12px; font-size: 0.9em; transition: 0.2s; }
+        .menu-item:hover { background: var(--primary-dim); }
+        .menu-item:last-child { border-bottom: none; }
 
-        /* --- FOCUS MODE OVERLAY --- */
-        #focusOverlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: black; color: white;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            z-index: 999; transform: translateY(100%); transition: transform 0.3s ease-in-out;
-        }
+        /* --- CARDS & SECTIONS --- */
+        .card { background: var(--card-bg); padding: 20px; border-radius: var(--radius); margin-bottom: 20px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        h3 { margin: 0; font-size: 1.1em; color: var(--text); font-weight: 700; display: flex; align-items: center; gap: 10px; }
+
+        /* STREAK BADGE */
+        .streak-badge { background: #ffeaa7; color: #d35400; padding: 4px 10px; border-radius: 20px; font-size: 0.8em; font-weight: bold; display: flex; align-items: center; gap: 5px; }
+        [data-theme="dark"] .streak-badge { background: #d35400; color: #fff; }
+
+        /* --- INSIGHTS --- */
+        .timer-hero { text-align: center; padding: 10px 0; }
+        .total-time { font-size: 3em; font-weight: 800; color: var(--primary); line-height: 1; font-variant-numeric: tabular-nums; }
+        .stat-label { font-size: 0.85em; color: var(--text-light); margin-top: 5px; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Progress Bar */
+        .progress-container { margin-top: 20px; background: var(--border); height: 8px; border-radius: 10px; overflow: hidden; }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), #00c6ff); width: 0%; transition: width 0.8s ease; }
+        .goal-row { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.8em; color: var(--text-light); }
+        .goal-btn { color: var(--primary); font-weight: 600; cursor: pointer; }
+
+        /* Weekly Graph */
+        .bar-chart { display: flex; align-items: flex-end; justify-content: space-between; height: 100px; margin-top: 20px; gap: 5px; }
+        .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+        .bar { width: 100%; background: var(--primary-dim); border-radius: 4px 4px 0 0; position: relative; transition: height 0.5s; min-height: 4px; }
+        .bar.active { background: var(--primary); }
+        .bar-label { font-size: 0.7em; color: var(--text-light); }
+
+        /* --- SUBJECTS --- */
+        .input-row { display: flex; gap: 10px; margin-bottom: 15px; }
+        input[type="text"], input[type="date"] { flex: 1; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 0.95em; transition: 0.2s; }
+        input:focus { border-color: var(--primary); }
+        .btn-add { background: var(--primary); color: white; border: none; width: 45px; border-radius: 10px; font-size: 1.2em; cursor: pointer; }
+        
+        .subject-list { display: flex; flex-direction: column; gap: 10px; }
+        .subject-item { background: var(--bg); padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; transition: 0.2s; border: 1px solid transparent; }
+        .subject-item:hover { border-color: var(--border); transform: translateY(-2px); }
+        .sub-left { display: flex; flex-direction: column; gap: 4px; }
+        .sub-name { font-weight: 600; font-size: 1em; }
+        .sub-time { font-size: 0.85em; color: var(--text-light); font-family: monospace; }
+        .sub-actions { display: flex; gap: 8px; align-items: center; }
+        .btn-icon { background: none; border: none; cursor: pointer; padding: 5px; font-size: 1em; opacity: 0.7; transition: 0.2s; }
+        .btn-icon:hover { opacity: 1; transform: scale(1.1); }
+        .btn-start { background: var(--primary-dim); color: var(--primary); border: none; padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 0.85em; cursor: pointer; }
+        .btn-start:hover { background: var(--primary); color: white; }
+
+        /* --- TODO LIST --- */
+        .todo-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+        .todo-item.completed .todo-text { text-decoration: line-through; opacity: 0.5; }
+        .todo-checkbox { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; }
+        .todo-content { flex: 1; display: flex; flex-direction: column; }
+        .todo-text { font-size: 0.95em; }
+        .todo-date { font-size: 0.75em; color: var(--danger); margin-top: 2px; }
+
+        /* --- CALENDAR --- */
+        .cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .cal-btn { background: var(--bg); border: none; padding: 5px 10px; border-radius: 8px; cursor: pointer; color: var(--text); }
+        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+        .cal-cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: var(--bg); border-radius: 8px; font-size: 0.85em; cursor: pointer; transition: 0.2s; position: relative; }
+        .cal-cell.has-data { background: var(--primary-dim); color: var(--primary); font-weight: bold; }
+        .cal-cell.today { border: 2px solid var(--primary); }
+
+        /* --- FOOTER --- */
+        .footer { text-align: center; margin-top: 40px; }
+        .logo-text { font-family: monospace; color: var(--text-light); font-size: 0.9em; }
+        .logo-highlight { color: var(--primary); font-weight: bold; }
+        .backup-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; }
+        .btn-small { font-size: 0.8em; padding: 6px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; }
+
+        /* --- MODALS & OVERLAYS --- */
+        #focusOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 2000; transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
         #focusOverlay.active { transform: translateY(0); }
+        .focus-timer-large { font-size: 5.5em; font-weight: 200; font-family: monospace; margin: 20px 0; font-variant-numeric: tabular-nums; }
+        .focus-controls { display: flex; gap: 20px; }
+        .btn-circle { width: 70px; height: 70px; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; font-size: 1.5em; cursor: pointer; transition: 0.2s; }
+        .btn-pause { background: #333; color: #fff; border: 1px solid #555; }
+        .btn-stop { background: var(--danger); color: #fff; }
         
-        .focus-status { font-size: 1.2em; opacity: 0.7; margin-bottom: 20px; letter-spacing: 1px; }
-        .focus-timer { font-size: 5em; font-weight: 300; font-family: monospace; margin-bottom: 30px; }
-        .focus-sub-info { display: flex; gap: 30px; margin-bottom: 50px; text-align: center; }
-        .focus-sub-info div span { display: block; font-size: 0.8em; opacity: 0.6; }
-        .focus-sub-info div strong { font-size: 1.2em; }
-        .focus-pause-btn {
-            width: 80px; height: 80px; background: #333; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid #555;
-        }
-        .focus-pause-icon { width: 25px; height: 25px; background: white; border-radius: 3px; }
+        .modal-bg { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1500; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
+        .modal-box { background: var(--card-bg); width: 90%; max-width: 350px; padding: 25px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+
+        /* CONFETTI CANVAS */
+        #confettiCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .distraction-msg { color: var(--danger); margin-top: 10px; font-weight: bold; animation: pulse 1s infinite; display: none; }
+        @keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
 
     </style>
 </head>
 <body data-theme="light">
 
+<canvas id="confettiCanvas"></canvas>
+
 <div class="container">
     <div class="header">
-        <div class="app-title" data-lang="appTitle">MyPT</div>
-        <div class="controls">
-            <button onclick="toggleLang()" id="langBtn">BN</button>
-            <button onclick="toggleTheme()" id="themeBtn">🌙</button>
+        <img src="https://img.icons8.com/fluency/96/bullish.png" alt="Logo" class="app-logo">
+        
+        <div class="brand">
+            <span class="app-title">MAD FOCUS</span>
+            <span class="version">V2.5 PRO</span>
+        </div>
+        <button class="menu-btn" onclick="toggleMenu()">⋮</button>
+        
+        <div id="dropdownMenu" class="dropdown-menu">
+            <div class="menu-item" onclick="togglePomodoro()">
+                <span>🍅</span> <span id="menuPomo">Pomodoro: OFF</span>
+            </div>
+            <div class="menu-item" onclick="toggleStrict()">
+                <span>🔒</span> <span id="menuStrict">Strict: OFF</span>
+            </div>
+            <div class="menu-item" onclick="toggleTheme()">
+                <span>🌓</span> <span id="menuTheme">Dark Mode</span>
+            </div>
+            <div class="menu-item" onclick="toggleLang()">
+                <span>🌐</span> <span id="menuLang">বাংলা করুন</span>
+            </div>
         </div>
     </div>
 
-    <div class="section">
-        <h3 data-lang="insightsTitle">Insights</h3>
-        <div class="stat-label" data-lang="todayTotal">Total Study Today</div>
-        <div class="total-time" id="totalTimeDisplay">00:00:00</div>
-    </div>
-
-    <div class="section">
-        <h3 data-lang="subjectsTitle">Subjects</h3>
-        <div class="input-group">
-            <input type="text" id="subjectInput" placeholder="Enter Subject Name">
-            <button class="add-btn" onclick="addSubject()">+</button>
+    <div class="card">
+        <div class="card-header">
+            <h3 data-lang="insightsTitle">Activity</h3>
+            <div class="streak-badge" id="streakBadge" style="display:none;">
+                🔥 <span id="streakCount">0</span>
+            </div>
         </div>
-        <div id="subjectList"></div>
+        <div class="timer-hero">
+            <div class="total-time" id="totalTimeDisplay">00:00:00</div>
+            <div class="stat-label" data-lang="todayTotal">Today's Focus</div>
+            <div id="distractionMsg" class="distraction-msg" style="font-size:0.8em">⚠️ Focus Broken!</div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="goal-row">
+            <span id="progressText">0%</span>
+            <span class="goal-btn" onclick="setDailyGoal()">Target: <span id="goalDisplay">6h</span></span>
+        </div>
+
+        <div class="bar-chart" id="weeklyChart"></div>
     </div>
 
-    <div class="section">
-        <h3 data-lang="todoTitle">To-Do List</h3>
-        <div class="input-group">
-            <input type="text" id="todoInput" placeholder="Add a task...">
-            <button class="add-btn" onclick="addTodo()">+</button>
+    <div class="card">
+        <div class="card-header">
+            <h3 data-lang="subjectsTitle">Subjects</h3>
+        </div>
+        <div class="input-row">
+            <input type="text" id="subjectInput" placeholder="New Subject...">
+            <button class="btn-add" onclick="addSubject()">+</button>
+        </div>
+        <div class="subject-list" id="subjectList"></div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 data-lang="todoTitle">Tasks</h3>
+        </div>
+        <div class="input-row">
+            <input type="text" id="todoInput" placeholder="Task...">
+            <input type="date" id="todoDate" style="max-width: 110px;">
+            <button class="btn-add" onclick="addTodo()">+</button>
         </div>
         <div id="todoList"></div>
     </div>
 
-    <div class="section">
-        <h3 data-lang="calendarTitle">Monthly Log</h3>
-        <div class="calendar-grid" id="calendarGrid"></div>
+    <div class="card">
+        <div class="card-header">
+            <h3 data-lang="calendarTitle">Log</h3>
+        </div>
+        <div class="cal-nav">
+            <button class="cal-btn" onclick="changeMonth(-1)">◀</button>
+            <span id="calMonthDisplay" style="font-weight:700">Month</span>
+            <button class="cal-btn" onclick="changeMonth(1)">▶</button>
+        </div>
+        <div class="cal-grid" id="calendarGrid"></div>
     </div>
 
     <div class="footer">
-        Developed by <span style="color:var(--primary); font-weight:bold;">Mamun.Dev</span>
+        <div class="backup-row">
+            <button class="btn-small" onclick="exportJSON()">Backup</button>
+            <button class="btn-small" onclick="exportCSV()">CSV</button>
+            <button class="btn-small" onclick="document.getElementById('importFile').click()">Restore</button>
+            <input type="file" id="importFile" hidden onchange="importData(this)">
+        </div>
+        <div class="logo-text">
+            Developed by <span class="logo-highlight">Mamun.Dev</span> © 2025
+        </div>
     </div>
-</div>
 
-<div id="historyModal">
-    <div class="modal-content">
-        <div class="modal-header">
-            <span class="modal-title" id="modalDateTitle">Date</span>
-            <span class="close-btn" onclick="closeModal()">×</span>
-        </div>
-        <div id="modalHistoryList" class="history-list">
-            </div>
-        <div style="text-align:center; margin-top:15px; opacity:0.6; font-size:0.8em;" data-lang="historyNote">
-            Details of study time
-        </div>
-    </div>
 </div>
 
 <div id="focusOverlay">
-    <div class="focus-status" data-lang="focusing">Focusing</div>
-    <div class="focus-timer" id="focusTimerDisplay">00:00:00</div>
-    <div class="focus-sub-info">
-        <div><span id="focusSubjectName">Subject</span><strong id="focusSubjectTime">00:00:00</strong></div>
-        <div><span data-lang="today">Today</span><strong id="focusTotalTime">00:00:00</strong></div>
+    <div class="focus-status" id="overlayStatus">Focusing</div>
+    <div class="focus-timer-large" id="focusTimerDisplay">00:00:00</div>
+    <div id="overlayDistraction" class="distraction-msg" style="font-size:1.2em; margin-bottom:20px;">⚠️ APP LEFT!</div>
+    
+    <div style="opacity:0.7; margin-bottom:40px; text-align:center;">
+        <div id="focusSubjectName" style="font-size:1.2em; font-weight:bold;">Subject</div>
+        <div id="focusSubjectTime" style="font-family:monospace;">00:00:00</div>
     </div>
-    <div class="focus-pause-btn" onclick="stopTimer()"><div class="focus-pause-icon"></div></div>
+
+    <div class="focus-controls">
+        <button class="btn-circle btn-pause" onclick="togglePause()" id="pauseBtn">⏸</button>
+        <button class="btn-circle btn-stop" onclick="stopTimer()">⏹</button>
+    </div>
+</div>
+
+<div id="historyModal" class="modal-bg" style="display:none;" onclick="closeModal(event)">
+    <div class="modal-box">
+        <div class="card-header">
+            <h3 id="modalDateTitle">Date</h3>
+            <span style="cursor:pointer; font-size:1.5em;" onclick="document.getElementById('historyModal').style.display='none'">×</span>
+        </div>
+        <div id="modalHistoryList"></div>
+    </div>
 </div>
 
 <script>
-    // --- LANGUAGE DATA ---
-    const langData = {
-        en: {
-            appTitle: "MyPT", insightsTitle: "Insights", todayTotal: "Total Study Today",
-            subjectsTitle: "Subjects", todoTitle: "To-Do List", calendarTitle: "Monthly Log",
-            focusing: "Focusing", today: "Today", placeholderSub: "Enter Subject Name", 
-            placeholderTodo: "Add a task...", noData: "No study data for this day.", historyNote: "Details of study time"
+    // --- CONFIG ---
+    const lang = {
+        en: { 
+            insightsTitle: "Activity", todayTotal: "Today's Focus", subjectsTitle: "Subjects", todoTitle: "Tasks", calendarTitle: "Log",
+            focusing: "Focusing", paused: "Paused", noData: "No Data", menuLang: "বাংলা করুন", menuTheme: "Dark Mode", menuLight: "Light Mode",
+            pomoOn: "Pomodoro: ON", pomoOff: "Pomodoro: OFF", strictOn: "Strict: ON", strictOff: "Strict: OFF",
+            setGoal: "Set Daily Goal (HH:MM):"
         },
-        bn: {
-            appTitle: "MyPT", insightsTitle: "পরিসংখ্যান", todayTotal: "আজকের মোট পড়া",
-            subjectsTitle: "বিষয়সমূহ", todoTitle: "কাজের তালিকা", calendarTitle: "মাসিক ক্যালেন্ডার",
-            focusing: "ফোকাস মোড", today: "আজকে", placeholderSub: "বিষয়ের নাম লিখুন", 
-            placeholderTodo: "নতুন কাজ লিখুন...", noData: "এই দিনে কোনো পড়া হয়নি।", historyNote: "পড়ার বিস্তারিত সময়"
+        bn: { 
+            insightsTitle: "এক্টিভিটি", todayTotal: "আজকের ফোকাস", subjectsTitle: "বিষয়সমূহ", todoTitle: "কাজের তালিকা", calendarTitle: "লগ",
+            focusing: "ফোকাস", paused: "বিরাম", noData: "তথ্য নেই", menuLang: "English", menuTheme: "ডার্ক মোড", menuLight: "লাইট মোড",
+            pomoOn: "পমোডোরো: চালু", pomoOff: "পমোডোরো: বন্ধ", strictOn: "স্ট্রিক্ট: চালু", strictOff: "স্ট্রিক্ট: বন্ধ",
+            setGoal: "দৈনিক টার্গেট দিন (ঘণ্টা:মিনিট):"
         }
     };
-    let currentLang = localStorage.getItem('myApp_lang') || 'en';
+    
+    let state = {
+        lang: localStorage.getItem('mf_lang') || 'en',
+        theme: localStorage.getItem('mf_theme') || 'light',
+        subjects: JSON.parse(localStorage.getItem('mf_subs')) || [],
+        todos: JSON.parse(localStorage.getItem('mf_todos')) || [],
+        logs: JSON.parse(localStorage.getItem('mf_logs')) || {},     
+        history: JSON.parse(localStorage.getItem('mf_hist')) || {},  
+        goal: parseFloat(localStorage.getItem('mf_goal')) || 6,
+        pomodoro: localStorage.getItem('mf_pomo') === 'true',
+        strict: localStorage.getItem('mf_strict') === 'true'
+    };
 
-    // --- STATE ---
-    let subjects = JSON.parse(localStorage.getItem('myApp_subjects')) || [];
-    let todos = JSON.parse(localStorage.getItem('myApp_todos')) || [];
-    let dailyLogs = JSON.parse(localStorage.getItem('myApp_logs')) || {}; 
-    let studyHistory = JSON.parse(localStorage.getItem('myApp_history')) || {}; 
-
-    let activeInterval = null;
-    let activeSubjectId = null;
-    const todayStr = new Date().toISOString().split('T')[0];
+    let timer = { interval: null, activeId: null, isPaused: false, pomoLeft: 25 * 60 };
+    let ui = { date: new Date(), today: new Date().toISOString().split('T')[0], celebrated: false };
 
     // --- INIT ---
     function init() {
         applyTheme();
-        applyLanguage();
-        renderSubjects();
-        renderTodos();
-        renderCalendar();
-        updateDisplay();
-    }
-
-    // --- THEME & LANG ---
-    function toggleTheme() {
-        const body = document.body;
-        const newTheme = body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-        body.setAttribute('data-theme', newTheme);
-        localStorage.setItem('myApp_theme', newTheme);
-        document.getElementById('themeBtn').innerText = newTheme === 'light' ? '🌙' : '☀️';
-    }
-    function applyTheme() {
-        const savedTheme = localStorage.getItem('myApp_theme') || 'light';
-        document.body.setAttribute('data-theme', savedTheme);
-        document.getElementById('themeBtn').innerText = savedTheme === 'light' ? '🌙' : '☀️';
-    }
-    function toggleLang() {
-        currentLang = currentLang === 'en' ? 'bn' : 'en';
-        localStorage.setItem('myApp_lang', currentLang);
-        applyLanguage();
-    }
-    function applyLanguage() {
-        const data = langData[currentLang];
-        document.querySelectorAll('[data-lang]').forEach(el => {
-            const key = el.getAttribute('data-lang');
-            if(data[key]) el.innerText = data[key];
-        });
-        document.getElementById('subjectInput').placeholder = data.placeholderSub;
-        document.getElementById('todoInput').placeholder = data.placeholderTodo;
-        document.getElementById('langBtn').innerText = currentLang === 'en' ? 'BN' : 'EN';
-    }
-
-    // --- TIMER & DATA TRACKING ---
-    function startTimer(id) {
-        if (activeSubjectId) stopTimer();
-        activeSubjectId = id;
-        document.getElementById('focusOverlay').classList.add('active');
-        updateFocusUI(id);
-
-        activeInterval = setInterval(() => {
-            const subject = subjects.find(s => s.id === id);
-            subject.todaySeconds++;
-            if (!dailyLogs[todayStr]) dailyLogs[todayStr] = 0;
-            dailyLogs[todayStr]++;
-            if (!studyHistory[todayStr]) studyHistory[todayStr] = {};
-            if (!studyHistory[todayStr][id]) studyHistory[todayStr][id] = 0;
-            studyHistory[todayStr][id]++;
-
-            saveData();
-            updateDisplay();
-            updateFocusUI(id);
-        }, 1000);
-    }
-
-    function stopTimer() {
-        clearInterval(activeInterval);
-        activeSubjectId = null;
-        activeInterval = null;
-        document.getElementById('focusOverlay').classList.remove('active');
-        renderSubjects();
-        renderCalendar();
-    }
-
-    function updateFocusUI(id) {
-        const subject = subjects.find(s => s.id === id);
-        const totalToday = dailyLogs[todayStr] || 0;
-        document.getElementById('focusTimerDisplay').innerText = formatTime(subject.todaySeconds);
-        document.getElementById('focusSubjectName').innerText = subject.name;
-        document.getElementById('focusSubjectTime').innerText = formatTime(subject.todaySeconds);
-        document.getElementById('focusTotalTime').innerText = formatTime(totalToday);
-    }
-
-    // --- CALENDAR & HISTORY MODAL ---
-    function renderCalendar() {
-        const grid = document.getElementById('calendarGrid');
-        grid.innerHTML = '';
-        const date = new Date();
-        const daysInMonth = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+        render();
+        updateMenu();
+        updateStreak();
         
-        for (let i = 1; i <= daysInMonth; i++) {
-            const dStr = `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
-            const hasStudied = dailyLogs[dStr] && dailyLogs[dStr] > 60;
-            const isToday = i === date.getDate();
-            
-            grid.innerHTML += `
-                <div class="cal-day ${hasStudied?'studied':''} ${isToday?'today':''}" onclick="showHistory('${dStr}')">
-                    ${i}
-                </div>`;
-        }
-    }
-
-    function showHistory(dateStr) {
-        const modal = document.getElementById('historyModal');
-        const list = document.getElementById('modalHistoryList');
-        const title = document.getElementById('modalDateTitle');
-        title.innerText = dateStr;
-        list.innerHTML = '';
-        
-        const dayData = studyHistory[dateStr];
-        
-        if (!dayData) {
-            list.innerHTML = `<div style="text-align:center; padding:20px; color:gray;">${langData[currentLang].noData}</div>`;
-        } else {
-            let hasData = false;
-            for (const [subId, seconds] of Object.entries(dayData)) {
-                if(seconds > 0) {
-                    hasData = true;
-                    const sub = subjects.find(s => s.id == subId); 
-                    const name = sub ? sub.name : "Unknown";
-                    list.innerHTML += `
-                        <div class="history-item">
-                            <span>${name}</span>
-                            <strong>${formatTime(seconds)}</strong>
-                        </div>`;
-                }
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden && timer.activeId && state.strict && !timer.isPaused) {
+                document.getElementById('overlayDistraction').style.display = 'block';
+                document.getElementById('distractionMsg').style.display = 'block';
             }
-            if(!hasData) list.innerHTML = `<div style="text-align:center;">${langData[currentLang].noData}</div>`;
+        });
+        window.addEventListener('click', (e) => {
+            if (!e.target.closest('.header')) document.getElementById('dropdownMenu').classList.remove('show');
+        });
+    }
+
+    // --- STREAK LOGIC ---
+    function updateStreak() {
+        let streak = 0;
+        let d = new Date();
+        let todayStr = d.toISOString().split('T')[0];
+        if ((state.logs[todayStr] || 0) > 60) streak++;
+        d.setDate(d.getDate() - 1);
+        while (true) {
+            let str = d.toISOString().split('T')[0];
+            if ((state.logs[str] || 0) > 60) {
+                streak++;
+                d.setDate(d.getDate() - 1);
+            } else {
+                break;
+            }
         }
-        modal.style.display = 'flex';
-    }
-
-    function closeModal() {
-        document.getElementById('historyModal').style.display = 'none';
-    }
-    window.onclick = function(event) {
-        if (event.target == document.getElementById('historyModal')) closeModal();
-    }
-
-    // --- CRUD ---
-    function addSubject() {
-        const name = document.getElementById('subjectInput').value;
-        if (!name) return;
-        subjects.push({ id: Date.now(), name: name, todaySeconds: 0 });
-        saveData(); renderSubjects();
-        document.getElementById('subjectInput').value = '';
-    }
-
-    function deleteSubject(id) {
-        if(confirm(currentLang === 'en' ? 'Delete subject?' : 'সাবজেক্ট ডিলিট করবেন?')) {
-            if (activeSubjectId === id) stopTimer();
-            subjects = subjects.filter(s => s.id !== id);
-            saveData(); renderSubjects();
+        const badge = document.getElementById('streakBadge');
+        const count = document.getElementById('streakCount');
+        if(streak > 0) {
+            badge.style.display = 'flex';
+            count.innerText = streak + (streak > 1 ? " Days" : " Day");
+        } else {
+            badge.style.display = 'none';
         }
     }
 
-    function addTodo() {
-        const text = document.getElementById('todoInput').value;
-        if (!text) return;
-        todos.push({ text: text, completed: false });
-        saveData(); renderTodos();
-        document.getElementById('todoInput').value = '';
+    // --- CELEBRATION ---
+    function checkGoal(seconds) {
+        const goalSec = state.goal * 3600;
+        if(seconds >= goalSec && !ui.celebrated) {
+            ui.celebrated = true; 
+            fireConfetti();
+            alert("🎉 CONGRATULATIONS! Daily Goal Reached!");
+        }
     }
 
-    function toggleTodo(index) {
-        todos[index].completed = !todos[index].completed;
-        saveData(); renderTodos();
+    function fireConfetti() {
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const pieces = [];
+        const colors = ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f'];
+        
+        for(let i=0; i<300; i++) {
+            pieces.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                w: Math.random() * 10 + 5,
+                h: Math.random() * 10 + 5,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vy: Math.random() * 2 + 2,
+                vx: Math.random() * 2 - 1
+            });
+        }
+        
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let active = false;
+            pieces.forEach(p => {
+                p.y += p.vy;
+                p.x += p.vx;
+                if(p.y < canvas.height) {
+                    active = true;
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.w, p.h);
+                }
+            });
+            if(active) requestAnimationFrame(animate);
+        }
+        animate();
     }
 
-    function deleteTodo(index) {
-        todos.splice(index, 1);
-        saveData(); renderTodos();
+    // --- RENDER ---
+    function render() {
+        renderInsights(); renderSubjects(); renderTodos(); renderCalendar(); applyLang();
+    }
+
+    function renderInsights() {
+        const todaySec = state.logs[ui.today] || 0;
+        document.getElementById('totalTimeDisplay').innerText = formatTime(todaySec);
+        
+        // Display Goal properly in HHh MMm
+        let goalH = Math.floor(state.goal);
+        let goalM = Math.round((state.goal - goalH) * 60);
+        document.getElementById('goalDisplay').innerText = `${goalH}h ${goalM > 0 ? goalM + 'm' : ''}`;
+        
+        const pct = Math.min((todaySec / (state.goal * 3600)) * 100, 100);
+        document.getElementById('progressBar').style.width = pct + "%";
+        document.getElementById('progressText').innerText = Math.round(pct) + "%";
+
+        checkGoal(todaySec); 
+
+        const chart = document.getElementById('weeklyChart');
+        chart.innerHTML = '';
+        const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+        for (let i = 6; i >= 0; i--) {
+            const d = new Date(); d.setDate(d.getDate() - i);
+            const dStr = d.toISOString().split('T')[0];
+            const val = state.logs[dStr] || 0;
+            const h = Math.min((val / (state.goal * 3600)) * 100, 100);
+            chart.innerHTML += `<div class="bar-col"><div class="bar ${dStr === ui.today ? 'active' : ''}" style="height:${h}%"></div><span class="bar-label">${days[d.getDay()]}</span></div>`;
+        }
     }
 
     function renderSubjects() {
         const list = document.getElementById('subjectList');
         list.innerHTML = '';
-        subjects.forEach(sub => {
-            list.innerHTML += `
-                <div class="subject-item">
-                    <div class="sub-info">
-                        <span class="sub-name">${sub.name}</span>
-                        <span class="sub-time">${formatTime(sub.todaySeconds)}</span>
-                    </div>
-                    <div>
-                        <button class="timer-btn" onclick="startTimer(${sub.id})">START</button>
-                        <span class="delete-btn" onclick="deleteSubject(${sub.id})">×</span>
-                    </div>
-                </div>`;
+        state.subjects.forEach(sub => {
+            list.innerHTML += `<div class="subject-item"><div class="sub-left"><div class="sub-name">${sub.name}</div><div class="sub-time">${formatTime(sub.today || 0)}</div></div><div class="sub-actions"><button class="btn-start" onclick="startTimer(${sub.id})">START</button><button class="btn-icon" onclick="editSubject(${sub.id})">✏️</button><button class="btn-icon" onclick="delSubject(${sub.id})" style="color:var(--danger)">🗑</button></div></div>`;
         });
     }
 
     function renderTodos() {
         const list = document.getElementById('todoList');
         list.innerHTML = '';
-        todos.forEach((todo, index) => {
-            list.innerHTML += `
-                <div class="todo-item ${todo.completed ? 'completed' : ''}">
-                    <input type="checkbox" class="checkbox" ${todo.completed ? 'checked' : ''} onclick="toggleTodo(${index})">
-                    <span style="flex:1">${todo.text}</span>
-                    <span class="delete-btn" onclick="deleteTodo(${index})">×</span>
-                </div>`;
+        state.todos.sort((a,b) => a.done - b.done);
+        state.todos.forEach((todo, idx) => {
+            list.innerHTML += `<div class="todo-item ${todo.done ? 'completed' : ''}"><input type="checkbox" class="todo-checkbox" ${todo.done ? 'checked' : ''} onclick="toggleTodo(${idx})"><div class="todo-content"><span class="todo-text">${todo.text}</span><span class="todo-date">${todo.date ? '📅 '+todo.date : ''}</span></div><button class="btn-icon" onclick="delTodo(${idx})" style="color:var(--text-light)">×</button></div>`;
         });
     }
 
-    function updateDisplay() {
-        const total = dailyLogs[todayStr] || 0;
-        document.getElementById('totalTimeDisplay').innerText = formatTime(total);
+    // --- TIMER ---
+    function startTimer(id) {
+        if(timer.activeId) stopTimer();
+        timer.activeId = id; timer.isPaused = false;
+        if(state.pomodoro) { timer.pomoLeft = 25 * 60; document.getElementById('overlayStatus').innerText = "POMODORO"; }
+        else { document.getElementById('overlayStatus').innerText = lang[state.lang].focusing; }
+        document.getElementById('focusOverlay').classList.add('active');
+        document.getElementById('overlayDistraction').style.display = 'none';
+        document.getElementById('pauseBtn').innerText = "⏸";
+        updateFocusUI();
+        timer.interval = setInterval(() => {
+            if(timer.isPaused) return;
+            const now = new Date().toISOString().split('T')[0];
+            if(now !== ui.today) { ui.today = now; state.subjects.forEach(s => s.today = 0); }
+
+            const sub = state.subjects.find(s => s.id === id);
+            sub.today = (sub.today || 0) + 1;
+            state.logs[ui.today] = (state.logs[ui.today] || 0) + 1;
+            if(!state.history[ui.today]) state.history[ui.today] = {};
+            state.history[ui.today][id] = (state.history[ui.today][id] || 0) + 1;
+
+            if(state.pomodoro) {
+                timer.pomoLeft--;
+                if(timer.pomoLeft <= 0) { stopTimer(); alert("Pomodoro Complete!"); return; }
+            }
+            save(); updateFocusUI(); renderInsights();
+        }, 1000);
     }
 
-    function formatTime(s) {
-        const h = Math.floor(s / 3600).toString().padStart(2, '0');
-        const m = Math.floor((s % 3600) / 60).toString().padStart(2, '0');
-        const sec = (s % 60).toString().padStart(2, '0');
-        return `${h}:${m}:${sec}`;
+    function togglePause() {
+        timer.isPaused = !timer.isPaused;
+        const btn = document.getElementById('pauseBtn');
+        const status = document.getElementById('overlayStatus');
+        if(timer.isPaused) { btn.innerText = "▶"; status.innerText = lang[state.lang].paused; status.style.opacity = "0.5"; } 
+        else { btn.innerText = "⏸"; status.innerText = state.pomodoro ? "POMODORO" : lang[state.lang].focusing; status.style.opacity = "1"; }
     }
 
-    function saveData() {
-        localStorage.setItem('myApp_subjects', JSON.stringify(subjects));
-        localStorage.setItem('myApp_todos', JSON.stringify(todos));
-        localStorage.setItem('myApp_logs', JSON.stringify(dailyLogs));
-        localStorage.setItem('myApp_history', JSON.stringify(studyHistory));
+    function stopTimer() {
+        clearInterval(timer.interval);
+        timer.activeId = null;
+        document.getElementById('focusOverlay').classList.remove('active');
+        render(); updateStreak(); 
     }
+
+    function updateFocusUI() {
+        const sub = state.subjects.find(s => s.id === timer.activeId);
+        if(!sub) return;
+        let displayTime = state.pomodoro ? timer.pomoLeft : sub.today;
+        document.getElementById('focusTimerDisplay').innerText = formatTime(displayTime);
+        document.getElementById('focusSubjectName').innerText = sub.name;
+        document.getElementById('focusSubjectTime').innerText = formatTime(sub.today);
+    }
+
+    // --- ACTIONS ---
+    function setDailyGoal() {
+        // Prepare current value for prompt
+        let curH = Math.floor(state.goal);
+        let curM = Math.round((state.goal - curH) * 60);
+        let defaultVal = `${curH}:${curM.toString().padStart(2, '0')}`;
+        
+        const v = prompt(lang[state.lang].setGoal, defaultVal);
+        if(v) {
+            // Parse HH:MM
+            let parts = v.split(':');
+            let h = 0, m = 0;
+            if(parts.length === 2) {
+                h = parseInt(parts[0]) || 0;
+                m = parseInt(parts[1]) || 0;
+            } else {
+                h = parseFloat(v) || 0;
+            }
+            state.goal = h + (m/60);
+            localStorage.setItem('mf_goal', state.goal);
+            renderInsights();
+        }
+    }
+
+    function addSubject() {
+        const input = document.getElementById('subjectInput');
+        if(!input.value) return;
+        state.subjects.push({ id: Date.now(), name: input.value, today: 0 });
+        save(); renderSubjects(); input.value = '';
+    }
+    function editSubject(id) {
+        const sub = state.subjects.find(s => s.id === id);
+        const newName = prompt("Edit:", sub.name); if(newName) { sub.name = newName; save(); renderSubjects(); }
+    }
+    function delSubject(id) { if(confirm("Delete?")) { state.subjects = state.subjects.filter(s => s.id !== id); save(); renderSubjects(); } }
+    function addTodo() {
+        const input = document.getElementById('todoInput'); const date = document.getElementById('todoDate');
+        if(!input.value) return;
+        state.todos.push({ text: input.value, date: date.value, done: false });
+        save(); renderTodos(); input.value = '';
+    }
+    function toggleTodo(idx) { state.todos[idx].done = !state.todos[idx].done; save(); renderTodos(); }
+    function delTodo(idx) { state.todos.splice(idx, 1); save(); renderTodos(); }
+    
+    function save() {
+        localStorage.setItem('mf_subs', JSON.stringify(state.subjects));
+        localStorage.setItem('mf_todos', JSON.stringify(state.todos));
+        localStorage.setItem('mf_logs', JSON.stringify(state.logs));
+        localStorage.setItem('mf_hist', JSON.stringify(state.history));
+    }
+    
+    function changeMonth(d) { ui.date.setMonth(ui.date.getMonth() + d); renderCalendar(); }
+    function renderCalendar() {
+        const grid = document.getElementById('calendarGrid'); grid.innerHTML = '';
+        const y = ui.date.getFullYear(), m = ui.date.getMonth();
+        const mNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        document.getElementById('calMonthDisplay').innerText = `${mNames[m]} ${y}`;
+        const days = new Date(y, m + 1, 0).getDate();
+        for(let i=1; i<=days; i++) {
+            const dStr = `${y}-${String(m+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`;
+            const val = state.logs[dStr] || 0;
+            const isToday = dStr === new Date().toISOString().split('T')[0];
+            const cell = document.createElement('div');
+            cell.className = `cal-cell ${val > 60 ? 'has-data' : ''} ${isToday ? 'today' : ''}`;
+            cell.innerText = i;
+            cell.onclick = () => showHistory(dStr);
+            grid.appendChild(cell);
+        }
+    }
+    function showHistory(date) {
+        const modal = document.getElementById('historyModal');
+        const list = document.getElementById('modalHistoryList');
+        document.getElementById('modalDateTitle').innerText = date;
+        list.innerHTML = '';
+        const dayData = state.history[date];
+        if(!dayData) list.innerHTML = `<div style="text-align:center; padding:20px; color:gray">${lang[state.lang].noData}</div>`;
+        else for(let [id, sec] of Object.entries(dayData)) {
+            const sub = state.subjects.find(s => s.id == id);
+            list.innerHTML += `<div style="display:flex; justify-content:space-between; padding:8px; border-bottom:1px solid var(--border)"><span>${sub?sub.name:"Deleted"}</span><span style="font-family:monospace">${formatTime(sec)}</span></div>`;
+        }
+        modal.style.display = 'flex';
+    }
+    function closeModal(e) { if(e.target.id === 'historyModal') e.target.style.display = 'none'; }
+    function exportJSON() { const blob = new Blob([JSON.stringify(state)], {type: "application/json"}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `madfocus_backup_${ui.today}.json`; a.click(); }
+    function exportCSV() { let csv = "Date,Total Seconds,Formatted\n"; for(let [date, sec] of Object.entries(state.logs)) { csv += `${date},${sec},${formatTime(sec)}\n`; } const blob = new Blob([csv], {type: "text/csv"}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `madfocus_report.csv`; a.click(); }
+    function importData(input) { const file = input.files[0]; const reader = new FileReader(); reader.onload = (e) => { try { state = { ...state, ...JSON.parse(e.target.result) }; save(); location.reload(); } catch(err) { alert("Invalid File"); } }; reader.readAsText(file); }
+    function formatTime(s) { const h = Math.floor(s / 3600).toString().padStart(2,'0'); const m = Math.floor((s % 3600) / 60).toString().padStart(2,'0'); const sec = (s % 60).toString().padStart(2,'0'); return `${h}:${m}:${sec}`; }
+    function toggleMenu() { document.getElementById('dropdownMenu').classList.toggle('show'); }
+    function applyTheme() { document.body.setAttribute('data-theme', state.theme); }
+    function toggleTheme() { state.theme = state.theme === 'light' ? 'dark' : 'light'; localStorage.setItem('mf_theme', state.theme); applyTheme(); updateMenu(); }
+    function togglePomodoro() { state.pomodoro = !state.pomodoro; localStorage.setItem('mf_pomo', state.pomodoro); updateMenu(); }
+    function toggleStrict() { state.strict = !state.strict; localStorage.setItem('mf_strict', state.strict); updateMenu(); }
+    function toggleLang() { state.lang = state.lang === 'en' ? 'bn' : 'en'; localStorage.setItem('mf_lang', state.lang); applyLang(); updateMenu(); }
+    function applyLang() { const t = lang[state.lang]; document.querySelectorAll('[data-lang]').forEach(el => { const k = el.getAttribute('data-lang'); if(t[k]) el.innerText = t[k]; }); }
+    function updateMenu() { const t = lang[state.lang]; document.getElementById('menuPomo').innerText = state.pomodoro ? t.pomoOn : t.pomoOff; document.getElementById('menuStrict').innerText = state.strict ? t.strictOn : t.strictOff; document.getElementById('menuTheme').innerText = state.theme === 'dark' ? t.menuLight : t.menuTheme; document.getElementById('menuLang').innerText = t.menuLang; }
 
     init();
 </script>
-
 </body>
 </html>
