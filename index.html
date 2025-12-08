@@ -8,12 +8,12 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#007BFF">
-    <meta name="description" content="Personal Study Tracker by Mamun.Dev">
+    <meta name="description" content="Personal Study Tracker">
 
-    <link rel="icon" href="https://img.icons8.com/fluency/96/bullish.png">
-    <link rel="apple-touch-icon" href="https://img.icons8.com/fluency/96/bullish.png">
+    <link rel="icon" href="https://img.icons8.com/fluency/96/design.png">
+    <link rel="apple-touch-icon" href="https://img.icons8.com/fluency/96/design.png">
 
-    <title>Mad Focus V2.5</title>
+    <title>Mad Focus V3.0</title>
     
     <style>
         :root {
@@ -54,21 +54,23 @@
         
         .container { max-width: 500px; margin: 0 auto; padding: 20px; padding-bottom: 100px; position: relative; z-index: 1; }
 
-        /* --- HEADER --- */
-        .header { display: flex; align-items: center; margin-bottom: 25px; padding-top: 10px; position: relative; gap: 12px; }
+        /* HEADER */
+        .header { display: flex; align-items: center; margin-bottom: 25px; padding-top: 10px; position: relative; gap: 15px; }
         
         /* ✅ LOGO STYLE */
-        .app-logo { width: 40px; height: 40px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+        .app-logo { width: 48px; height: 48px; border-radius: 12px; box-shadow: var(--shadow); transition: transform 0.3s; }
+        .app-logo:hover { transform: scale(1.05); }
         
         .brand { display: flex; flex-direction: column; margin-right: auto; }
-        .app-title { font-size: 1.4em; font-weight: 800; color: var(--primary); letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.1; }
-        .version { font-size: 0.7em; color: var(--text-light); font-weight: 500; }
+        .app-title { font-size: 1.5em; font-weight: 900; color: var(--primary); letter-spacing: 1px; text-transform: uppercase; line-height: 1; }
+        .version { font-size: 0.75em; color: var(--text-light); font-weight: 600; letter-spacing: 0.5px; }
         
-        .menu-btn { font-size: 1.5em; background: var(--card-bg); border: none; color: var(--text); cursor: pointer; width: 40px; height: 40px; border-radius: 50%; box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; }
+        .menu-btn { font-size: 1.5em; background: var(--card-bg); border: none; color: var(--text); cursor: pointer; width: 42px; height: 42px; border-radius: 50%; box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .menu-btn:active { transform: scale(0.9); }
 
-        /* Dropdown */
+        /* DROPDOWN */
         .dropdown-menu {
-            display: none; position: absolute; top: 60px; right: 0; 
+            display: none; position: absolute; top: 65px; right: 0; 
             background: var(--menu-bg); border-radius: 12px; 
             box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
             width: 220px; z-index: 1001; border: 1px solid var(--border); overflow: hidden;
@@ -78,91 +80,90 @@
         .menu-item:hover { background: var(--primary-dim); }
         .menu-item:last-child { border-bottom: none; }
 
-        /* --- CARDS & SECTIONS --- */
+        /* CARDS */
         .card { background: var(--card-bg); padding: 20px; border-radius: var(--radius); margin-bottom: 20px; box-shadow: var(--shadow); border: 1px solid var(--border); }
         .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
         h3 { margin: 0; font-size: 1.1em; color: var(--text); font-weight: 700; display: flex; align-items: center; gap: 10px; }
 
-        /* STREAK BADGE */
-        .streak-badge { background: #ffeaa7; color: #d35400; padding: 4px 10px; border-radius: 20px; font-size: 0.8em; font-weight: bold; display: flex; align-items: center; gap: 5px; }
-        [data-theme="dark"] .streak-badge { background: #d35400; color: #fff; }
+        /* STREAK */
+        .streak-badge { background: linear-gradient(135deg, #ff9f43, #ff6b6b); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.85em; font-weight: bold; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3); }
 
-        /* --- INSIGHTS --- */
-        .timer-hero { text-align: center; padding: 10px 0; }
-        .total-time { font-size: 3em; font-weight: 800; color: var(--primary); line-height: 1; font-variant-numeric: tabular-nums; }
-        .stat-label { font-size: 0.85em; color: var(--text-light); margin-top: 5px; text-transform: uppercase; letter-spacing: 1px; }
+        /* INSIGHTS */
+        .timer-hero { text-align: center; padding: 15px 0; }
+        .total-time { font-size: 3.5em; font-weight: 800; color: var(--primary); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -1px; }
+        .stat-label { font-size: 0.85em; color: var(--text-light); margin-top: 8px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; }
 
-        /* Progress Bar */
-        .progress-container { margin-top: 20px; background: var(--border); height: 8px; border-radius: 10px; overflow: hidden; }
-        .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), #00c6ff); width: 0%; transition: width 0.8s ease; }
-        .goal-row { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.8em; color: var(--text-light); }
-        .goal-btn { color: var(--primary); font-weight: 600; cursor: pointer; }
+        /* PROGRESS & CHART */
+        .progress-container { margin-top: 25px; background: var(--border); height: 10px; border-radius: 10px; overflow: hidden; }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), #00c6ff); width: 0%; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .goal-row { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.85em; color: var(--text-light); font-weight: 500; }
+        .goal-btn { color: var(--primary); font-weight: 700; cursor: pointer; }
 
-        /* Weekly Graph */
-        .bar-chart { display: flex; align-items: flex-end; justify-content: space-between; height: 100px; margin-top: 20px; gap: 5px; }
+        .bar-chart { display: flex; align-items: flex-end; justify-content: space-between; height: 120px; margin-top: 25px; gap: 6px; padding-bottom: 5px; border-bottom: 1px dashed var(--border); }
         .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
-        .bar { width: 100%; background: var(--primary-dim); border-radius: 4px 4px 0 0; position: relative; transition: height 0.5s; min-height: 4px; }
-        .bar.active { background: var(--primary); }
-        .bar-label { font-size: 0.7em; color: var(--text-light); }
+        .bar { width: 100%; background: var(--primary-dim); border-radius: 6px 6px 0 0; position: relative; transition: height 0.5s; min-height: 4px; }
+        .bar.active { background: var(--primary); box-shadow: 0 0 10px rgba(0, 123, 255, 0.3); }
+        .bar-label { font-size: 0.7em; color: var(--text-light); font-weight: 600; }
 
-        /* --- SUBJECTS --- */
+        /* LISTS & INPUTS */
         .input-row { display: flex; gap: 10px; margin-bottom: 15px; }
-        input[type="text"], input[type="date"] { flex: 1; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 0.95em; transition: 0.2s; }
-        input:focus { border-color: var(--primary); }
-        .btn-add { background: var(--primary); color: white; border: none; width: 45px; border-radius: 10px; font-size: 1.2em; cursor: pointer; }
+        input { flex: 1; padding: 12px 15px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--text); font-size: 0.95em; transition: 0.2s; }
+        input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-dim); }
+        .btn-add { background: var(--primary); color: white; border: none; width: 48px; border-radius: 12px; font-size: 1.4em; cursor: pointer; transition: 0.2s; }
+        .btn-add:active { transform: scale(0.95); }
         
-        .subject-list { display: flex; flex-direction: column; gap: 10px; }
-        .subject-item { background: var(--bg); padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; transition: 0.2s; border: 1px solid transparent; }
-        .subject-item:hover { border-color: var(--border); transform: translateY(-2px); }
+        .subject-list { display: flex; flex-direction: column; gap: 12px; }
+        .subject-item { background: var(--bg); padding: 16px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; transition: 0.2s; border: 1px solid transparent; }
+        .subject-item:hover { border-color: var(--border); transform: translateY(-2px); box-shadow: var(--shadow); }
         .sub-left { display: flex; flex-direction: column; gap: 4px; }
-        .sub-name { font-weight: 600; font-size: 1em; }
-        .sub-time { font-size: 0.85em; color: var(--text-light); font-family: monospace; }
-        .sub-actions { display: flex; gap: 8px; align-items: center; }
-        .btn-icon { background: none; border: none; cursor: pointer; padding: 5px; font-size: 1em; opacity: 0.7; transition: 0.2s; }
+        .sub-name { font-weight: 700; font-size: 1.05em; }
+        .sub-time { font-size: 0.85em; color: var(--text-light); font-family: monospace; font-weight: 600; }
+        .sub-actions { display: flex; gap: 10px; align-items: center; }
+        .btn-icon { background: none; border: none; cursor: pointer; padding: 5px; font-size: 1.1em; opacity: 0.6; transition: 0.2s; }
         .btn-icon:hover { opacity: 1; transform: scale(1.1); }
-        .btn-start { background: var(--primary-dim); color: var(--primary); border: none; padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 0.85em; cursor: pointer; }
-        .btn-start:hover { background: var(--primary); color: white; }
+        .btn-start { background: var(--primary-dim); color: var(--primary); border: none; padding: 8px 16px; border-radius: 20px; font-weight: 700; font-size: 0.85em; cursor: pointer; transition: 0.2s; }
+        .btn-start:hover { background: var(--primary); color: white; transform: translateY(-1px); }
 
-        /* --- TODO LIST --- */
         .todo-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
         .todo-item.completed .todo-text { text-decoration: line-through; opacity: 0.5; }
-        .todo-checkbox { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; }
+        .todo-checkbox { width: 22px; height: 22px; accent-color: var(--primary); cursor: pointer; }
         .todo-content { flex: 1; display: flex; flex-direction: column; }
-        .todo-text { font-size: 0.95em; }
-        .todo-date { font-size: 0.75em; color: var(--danger); margin-top: 2px; }
+        .todo-text { font-size: 0.95em; font-weight: 500; } 
+        .todo-date { font-size: 0.75em; color: var(--danger); margin-top: 3px; font-weight: 600; }
 
-        /* --- CALENDAR --- */
+        /* CALENDAR */
         .cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        .cal-btn { background: var(--bg); border: none; padding: 5px 10px; border-radius: 8px; cursor: pointer; color: var(--text); }
+        .cal-btn { background: var(--bg); border: none; padding: 6px 12px; border-radius: 8px; cursor: pointer; color: var(--text); font-weight: bold; }
         .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
-        .cal-cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: var(--bg); border-radius: 8px; font-size: 0.85em; cursor: pointer; transition: 0.2s; position: relative; }
-        .cal-cell.has-data { background: var(--primary-dim); color: var(--primary); font-weight: bold; }
-        .cal-cell.today { border: 2px solid var(--primary); }
+        .cal-cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: var(--bg); border-radius: 10px; font-size: 0.85em; cursor: pointer; transition: 0.2s; position: relative; font-weight: 500; }
+        .cal-cell:hover { transform: scale(1.1); background: var(--border); }
+        .cal-cell.has-data { background: var(--primary); color: white; box-shadow: 0 4px 10px rgba(0,123,255,0.3); }
+        .cal-cell.today { border: 2px solid var(--text); }
 
-        /* --- FOOTER --- */
-        .footer { text-align: center; margin-top: 40px; }
-        .logo-text { font-family: monospace; color: var(--text-light); font-size: 0.9em; }
+        /* FOOTER */
+        .footer { text-align: center; margin-top: 50px; }
+        .logo-text { font-family: monospace; color: var(--text-light); font-size: 0.85em; margin-top: 15px; }
         .logo-highlight { color: var(--primary); font-weight: bold; }
-        .backup-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; }
-        .btn-small { font-size: 0.8em; padding: 6px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; }
+        .backup-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
+        .btn-small { font-size: 0.85em; padding: 8px 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); cursor: pointer; font-weight: 600; transition: 0.2s; }
+        .btn-small:hover { border-color: var(--primary); color: var(--primary); }
 
-        /* --- MODALS & OVERLAYS --- */
+        /* OVERLAYS */
         #focusOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 2000; transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
         #focusOverlay.active { transform: translateY(0); }
-        .focus-timer-large { font-size: 5.5em; font-weight: 200; font-family: monospace; margin: 20px 0; font-variant-numeric: tabular-nums; }
-        .focus-controls { display: flex; gap: 20px; }
-        .btn-circle { width: 70px; height: 70px; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; font-size: 1.5em; cursor: pointer; transition: 0.2s; }
+        .focus-timer-large { font-size: 6em; font-weight: 200; font-family: monospace; margin: 30px 0; font-variant-numeric: tabular-nums; letter-spacing: -2px; }
+        .focus-controls { display: flex; gap: 25px; }
+        .btn-circle { width: 75px; height: 75px; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; font-size: 1.8em; cursor: pointer; transition: 0.2s; }
+        .btn-circle:active { transform: scale(0.9); }
         .btn-pause { background: #333; color: #fff; border: 1px solid #555; }
         .btn-stop { background: var(--danger); color: #fff; }
         
         .modal-bg { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1500; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
-        .modal-box { background: var(--card-bg); width: 90%; max-width: 350px; padding: 25px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        .modal-box { background: var(--card-bg); width: 90%; max-width: 350px; padding: 25px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
 
-        /* CONFETTI CANVAS */
         #confettiCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
-
         @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-        .distraction-msg { color: var(--danger); margin-top: 10px; font-weight: bold; animation: pulse 1s infinite; display: none; }
+        .distraction-msg { color: var(--danger); margin-top: 15px; font-weight: bold; animation: pulse 1s infinite; display: none; text-transform: uppercase; letter-spacing: 1px; }
         @keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
 
     </style>
@@ -173,11 +174,11 @@
 
 <div class="container">
     <div class="header">
-        <img src="https://img.icons8.com/fluency/96/bullish.png" alt="Logo" class="app-logo">
+        <img src="https://img.icons8.com/fluency/96/design.png" alt="Logo" class="app-logo">
         
         <div class="brand">
             <span class="app-title">MAD FOCUS</span>
-            <span class="version">V2.5 PRO</span>
+            <span class="version">V3.0 FINAL</span>
         </div>
         <button class="menu-btn" onclick="toggleMenu()">⋮</button>
         
@@ -207,7 +208,7 @@
         <div class="timer-hero">
             <div class="total-time" id="totalTimeDisplay">00:00:00</div>
             <div class="stat-label" data-lang="todayTotal">Today's Focus</div>
-            <div id="distractionMsg" class="distraction-msg" style="font-size:0.8em">⚠️ Focus Broken!</div>
+            <div id="distractionMsg" class="distraction-msg">⚠️ Focus Broken!</div>
         </div>
         
         <div class="progress-container">
@@ -273,11 +274,11 @@
 <div id="focusOverlay">
     <div class="focus-status" id="overlayStatus">Focusing</div>
     <div class="focus-timer-large" id="focusTimerDisplay">00:00:00</div>
-    <div id="overlayDistraction" class="distraction-msg" style="font-size:1.2em; margin-bottom:20px;">⚠️ APP LEFT!</div>
+    <div id="overlayDistraction" class="distraction-msg" style="font-size:1.5em; margin-bottom:20px;">⚠️ APP LEFT!</div>
     
     <div style="opacity:0.7; margin-bottom:40px; text-align:center;">
-        <div id="focusSubjectName" style="font-size:1.2em; font-weight:bold;">Subject</div>
-        <div id="focusSubjectTime" style="font-family:monospace;">00:00:00</div>
+        <div id="focusSubjectName" style="font-size:1.5em; font-weight:bold;">Subject</div>
+        <div id="focusSubjectTime" style="font-family:monospace; font-size:1.2em;">00:00:00</div>
     </div>
 
     <div class="focus-controls">
@@ -346,102 +347,49 @@
         });
     }
 
-    // --- STREAK LOGIC ---
+    // --- LOGIC ---
     function updateStreak() {
-        let streak = 0;
-        let d = new Date();
-        let todayStr = d.toISOString().split('T')[0];
+        let streak = 0, d = new Date(), todayStr = d.toISOString().split('T')[0];
         if ((state.logs[todayStr] || 0) > 60) streak++;
         d.setDate(d.getDate() - 1);
         while (true) {
             let str = d.toISOString().split('T')[0];
-            if ((state.logs[str] || 0) > 60) {
-                streak++;
-                d.setDate(d.getDate() - 1);
-            } else {
-                break;
-            }
+            if ((state.logs[str] || 0) > 60) { streak++; d.setDate(d.getDate() - 1); } else break;
         }
         const badge = document.getElementById('streakBadge');
-        const count = document.getElementById('streakCount');
-        if(streak > 0) {
-            badge.style.display = 'flex';
-            count.innerText = streak + (streak > 1 ? " Days" : " Day");
-        } else {
-            badge.style.display = 'none';
-        }
+        if(streak > 0) { badge.style.display = 'flex'; document.getElementById('streakCount').innerText = streak + (streak > 1 ? " Days" : " Day"); } 
+        else badge.style.display = 'none';
     }
 
-    // --- CELEBRATION ---
     function checkGoal(seconds) {
         const goalSec = state.goal * 3600;
-        if(seconds >= goalSec && !ui.celebrated) {
-            ui.celebrated = true; 
-            fireConfetti();
-            alert("🎉 CONGRATULATIONS! Daily Goal Reached!");
-        }
+        if(seconds >= goalSec && !ui.celebrated) { ui.celebrated = true; fireConfetti(); alert("🎉 GOAL REACHED! WELL DONE!"); }
     }
 
     function fireConfetti() {
-        const canvas = document.getElementById('confettiCanvas');
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        
-        const pieces = [];
-        const colors = ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f'];
-        
-        for(let i=0; i<300; i++) {
-            pieces.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height - canvas.height,
-                w: Math.random() * 10 + 5,
-                h: Math.random() * 10 + 5,
-                color: colors[Math.floor(Math.random() * colors.length)],
-                vy: Math.random() * 2 + 2,
-                vx: Math.random() * 2 - 1
-            });
-        }
-        
+        const canvas = document.getElementById('confettiCanvas'), ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const pieces = [], colors = ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f'];
+        for(let i=0; i<300; i++) pieces.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height-canvas.height, w: Math.random()*10+5, h: Math.random()*10+5, color: colors[Math.floor(Math.random()*colors.length)], vy: Math.random()*2+2, vx: Math.random()*2-1 });
         function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            let active = false;
-            pieces.forEach(p => {
-                p.y += p.vy;
-                p.x += p.vx;
-                if(p.y < canvas.height) {
-                    active = true;
-                    ctx.fillStyle = p.color;
-                    ctx.fillRect(p.x, p.y, p.w, p.h);
-                }
-            });
+            ctx.clearRect(0, 0, canvas.width, canvas.height); let active = false;
+            pieces.forEach(p => { p.y += p.vy; p.x += p.vx; if(p.y < canvas.height) { active = true; ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.w, p.h); } });
             if(active) requestAnimationFrame(animate);
-        }
-        animate();
+        } animate();
     }
 
-    // --- RENDER ---
-    function render() {
-        renderInsights(); renderSubjects(); renderTodos(); renderCalendar(); applyLang();
-    }
+    function render() { renderInsights(); renderSubjects(); renderTodos(); renderCalendar(); applyLang(); }
 
     function renderInsights() {
         const todaySec = state.logs[ui.today] || 0;
         document.getElementById('totalTimeDisplay').innerText = formatTime(todaySec);
-        
-        // Display Goal properly in HHh MMm
-        let goalH = Math.floor(state.goal);
-        let goalM = Math.round((state.goal - goalH) * 60);
+        let goalH = Math.floor(state.goal), goalM = Math.round((state.goal - goalH) * 60);
         document.getElementById('goalDisplay').innerText = `${goalH}h ${goalM > 0 ? goalM + 'm' : ''}`;
-        
         const pct = Math.min((todaySec / (state.goal * 3600)) * 100, 100);
         document.getElementById('progressBar').style.width = pct + "%";
         document.getElementById('progressText').innerText = Math.round(pct) + "%";
-
         checkGoal(todaySec); 
-
-        const chart = document.getElementById('weeklyChart');
-        chart.innerHTML = '';
+        const chart = document.getElementById('weeklyChart'); chart.innerHTML = '';
         const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
         for (let i = 6; i >= 0; i--) {
             const d = new Date(); d.setDate(d.getDate() - i);
@@ -453,26 +401,22 @@
     }
 
     function renderSubjects() {
-        const list = document.getElementById('subjectList');
-        list.innerHTML = '';
+        const list = document.getElementById('subjectList'); list.innerHTML = '';
         state.subjects.forEach(sub => {
             list.innerHTML += `<div class="subject-item"><div class="sub-left"><div class="sub-name">${sub.name}</div><div class="sub-time">${formatTime(sub.today || 0)}</div></div><div class="sub-actions"><button class="btn-start" onclick="startTimer(${sub.id})">START</button><button class="btn-icon" onclick="editSubject(${sub.id})">✏️</button><button class="btn-icon" onclick="delSubject(${sub.id})" style="color:var(--danger)">🗑</button></div></div>`;
         });
     }
 
     function renderTodos() {
-        const list = document.getElementById('todoList');
-        list.innerHTML = '';
+        const list = document.getElementById('todoList'); list.innerHTML = '';
         state.todos.sort((a,b) => a.done - b.done);
         state.todos.forEach((todo, idx) => {
             list.innerHTML += `<div class="todo-item ${todo.done ? 'completed' : ''}"><input type="checkbox" class="todo-checkbox" ${todo.done ? 'checked' : ''} onclick="toggleTodo(${idx})"><div class="todo-content"><span class="todo-text">${todo.text}</span><span class="todo-date">${todo.date ? '📅 '+todo.date : ''}</span></div><button class="btn-icon" onclick="delTodo(${idx})" style="color:var(--text-light)">×</button></div>`;
         });
     }
 
-    // --- TIMER ---
     function startTimer(id) {
-        if(timer.activeId) stopTimer();
-        timer.activeId = id; timer.isPaused = false;
+        if(timer.activeId) stopTimer(); timer.activeId = id; timer.isPaused = false;
         if(state.pomodoro) { timer.pomoLeft = 25 * 60; document.getElementById('overlayStatus').innerText = "POMODORO"; }
         else { document.getElementById('overlayStatus').innerText = lang[state.lang].focusing; }
         document.getElementById('focusOverlay').classList.add('active');
@@ -483,125 +427,68 @@
             if(timer.isPaused) return;
             const now = new Date().toISOString().split('T')[0];
             if(now !== ui.today) { ui.today = now; state.subjects.forEach(s => s.today = 0); }
-
             const sub = state.subjects.find(s => s.id === id);
             sub.today = (sub.today || 0) + 1;
             state.logs[ui.today] = (state.logs[ui.today] || 0) + 1;
             if(!state.history[ui.today]) state.history[ui.today] = {};
             state.history[ui.today][id] = (state.history[ui.today][id] || 0) + 1;
-
-            if(state.pomodoro) {
-                timer.pomoLeft--;
-                if(timer.pomoLeft <= 0) { stopTimer(); alert("Pomodoro Complete!"); return; }
-            }
+            if(state.pomodoro) { timer.pomoLeft--; if(timer.pomoLeft <= 0) { stopTimer(); alert("Pomodoro Complete!"); return; } }
             save(); updateFocusUI(); renderInsights();
         }, 1000);
     }
 
     function togglePause() {
-        timer.isPaused = !timer.isPaused;
-        const btn = document.getElementById('pauseBtn');
+        timer.isPaused = !timer.isPaused; const btn = document.getElementById('pauseBtn');
         const status = document.getElementById('overlayStatus');
         if(timer.isPaused) { btn.innerText = "▶"; status.innerText = lang[state.lang].paused; status.style.opacity = "0.5"; } 
         else { btn.innerText = "⏸"; status.innerText = state.pomodoro ? "POMODORO" : lang[state.lang].focusing; status.style.opacity = "1"; }
     }
 
-    function stopTimer() {
-        clearInterval(timer.interval);
-        timer.activeId = null;
-        document.getElementById('focusOverlay').classList.remove('active');
-        render(); updateStreak(); 
-    }
-
+    function stopTimer() { clearInterval(timer.interval); timer.activeId = null; document.getElementById('focusOverlay').classList.remove('active'); render(); updateStreak(); }
     function updateFocusUI() {
-        const sub = state.subjects.find(s => s.id === timer.activeId);
-        if(!sub) return;
+        const sub = state.subjects.find(s => s.id === timer.activeId); if(!sub) return;
         let displayTime = state.pomodoro ? timer.pomoLeft : sub.today;
         document.getElementById('focusTimerDisplay').innerText = formatTime(displayTime);
         document.getElementById('focusSubjectName').innerText = sub.name;
         document.getElementById('focusSubjectTime').innerText = formatTime(sub.today);
     }
 
-    // --- ACTIONS ---
     function setDailyGoal() {
-        // Prepare current value for prompt
-        let curH = Math.floor(state.goal);
-        let curM = Math.round((state.goal - curH) * 60);
-        let defaultVal = `${curH}:${curM.toString().padStart(2, '0')}`;
-        
-        const v = prompt(lang[state.lang].setGoal, defaultVal);
+        let curH = Math.floor(state.goal), curM = Math.round((state.goal - curH) * 60);
+        const v = prompt(lang[state.lang].setGoal, `${curH}:${curM.toString().padStart(2, '0')}`);
         if(v) {
-            // Parse HH:MM
-            let parts = v.split(':');
-            let h = 0, m = 0;
-            if(parts.length === 2) {
-                h = parseInt(parts[0]) || 0;
-                m = parseInt(parts[1]) || 0;
-            } else {
-                h = parseFloat(v) || 0;
-            }
-            state.goal = h + (m/60);
-            localStorage.setItem('mf_goal', state.goal);
-            renderInsights();
+            let parts = v.split(':'), h = 0, m = 0;
+            if(parts.length === 2) { h = parseInt(parts[0]) || 0; m = parseInt(parts[1]) || 0; } else { h = parseFloat(v) || 0; }
+            state.goal = h + (m/60); localStorage.setItem('mf_goal', state.goal); renderInsights();
         }
     }
 
-    function addSubject() {
-        const input = document.getElementById('subjectInput');
-        if(!input.value) return;
-        state.subjects.push({ id: Date.now(), name: input.value, today: 0 });
-        save(); renderSubjects(); input.value = '';
-    }
-    function editSubject(id) {
-        const sub = state.subjects.find(s => s.id === id);
-        const newName = prompt("Edit:", sub.name); if(newName) { sub.name = newName; save(); renderSubjects(); }
-    }
+    function addSubject() { const input = document.getElementById('subjectInput'); if(!input.value) return; state.subjects.push({ id: Date.now(), name: input.value, today: 0 }); save(); renderSubjects(); input.value = ''; }
+    function editSubject(id) { const sub = state.subjects.find(s => s.id === id); const newName = prompt("Edit:", sub.name); if(newName) { sub.name = newName; save(); renderSubjects(); } }
     function delSubject(id) { if(confirm("Delete?")) { state.subjects = state.subjects.filter(s => s.id !== id); save(); renderSubjects(); } }
-    function addTodo() {
-        const input = document.getElementById('todoInput'); const date = document.getElementById('todoDate');
-        if(!input.value) return;
-        state.todos.push({ text: input.value, date: date.value, done: false });
-        save(); renderTodos(); input.value = '';
-    }
+    function addTodo() { const input = document.getElementById('todoInput'); const date = document.getElementById('todoDate'); if(!input.value) return; state.todos.push({ text: input.value, date: date.value, done: false }); save(); renderTodos(); input.value = ''; }
     function toggleTodo(idx) { state.todos[idx].done = !state.todos[idx].done; save(); renderTodos(); }
     function delTodo(idx) { state.todos.splice(idx, 1); save(); renderTodos(); }
-    
-    function save() {
-        localStorage.setItem('mf_subs', JSON.stringify(state.subjects));
-        localStorage.setItem('mf_todos', JSON.stringify(state.todos));
-        localStorage.setItem('mf_logs', JSON.stringify(state.logs));
-        localStorage.setItem('mf_hist', JSON.stringify(state.history));
-    }
-    
+    function save() { localStorage.setItem('mf_subs', JSON.stringify(state.subjects)); localStorage.setItem('mf_todos', JSON.stringify(state.todos)); localStorage.setItem('mf_logs', JSON.stringify(state.logs)); localStorage.setItem('mf_hist', JSON.stringify(state.history)); }
     function changeMonth(d) { ui.date.setMonth(ui.date.getMonth() + d); renderCalendar(); }
     function renderCalendar() {
         const grid = document.getElementById('calendarGrid'); grid.innerHTML = '';
-        const y = ui.date.getFullYear(), m = ui.date.getMonth();
         const mNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-        document.getElementById('calMonthDisplay').innerText = `${mNames[m]} ${y}`;
-        const days = new Date(y, m + 1, 0).getDate();
+        document.getElementById('calMonthDisplay').innerText = `${mNames[ui.date.getMonth()]} ${ui.date.getFullYear()}`;
+        const days = new Date(ui.date.getFullYear(), ui.date.getMonth() + 1, 0).getDate();
         for(let i=1; i<=days; i++) {
-            const dStr = `${y}-${String(m+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`;
-            const val = state.logs[dStr] || 0;
-            const isToday = dStr === new Date().toISOString().split('T')[0];
-            const cell = document.createElement('div');
-            cell.className = `cal-cell ${val > 60 ? 'has-data' : ''} ${isToday ? 'today' : ''}`;
-            cell.innerText = i;
-            cell.onclick = () => showHistory(dStr);
-            grid.appendChild(cell);
+            const dStr = `${ui.date.getFullYear()}-${String(ui.date.getMonth()+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`;
+            const val = state.logs[dStr] || 0; const isToday = dStr === new Date().toISOString().split('T')[0];
+            const cell = document.createElement('div'); cell.className = `cal-cell ${val > 60 ? 'has-data' : ''} ${isToday ? 'today' : ''}`;
+            cell.innerText = i; cell.onclick = () => showHistory(dStr); grid.appendChild(cell);
         }
     }
     function showHistory(date) {
-        const modal = document.getElementById('historyModal');
-        const list = document.getElementById('modalHistoryList');
-        document.getElementById('modalDateTitle').innerText = date;
-        list.innerHTML = '';
+        const modal = document.getElementById('historyModal'); document.getElementById('modalDateTitle').innerText = date;
+        const list = document.getElementById('modalHistoryList'); list.innerHTML = '';
         const dayData = state.history[date];
         if(!dayData) list.innerHTML = `<div style="text-align:center; padding:20px; color:gray">${lang[state.lang].noData}</div>`;
-        else for(let [id, sec] of Object.entries(dayData)) {
-            const sub = state.subjects.find(s => s.id == id);
-            list.innerHTML += `<div style="display:flex; justify-content:space-between; padding:8px; border-bottom:1px solid var(--border)"><span>${sub?sub.name:"Deleted"}</span><span style="font-family:monospace">${formatTime(sec)}</span></div>`;
-        }
+        else for(let [id, sec] of Object.entries(dayData)) { const sub = state.subjects.find(s => s.id == id); list.innerHTML += `<div style="display:flex; justify-content:space-between; padding:8px; border-bottom:1px solid var(--border)"><span>${sub?sub.name:"Deleted"}</span><span style="font-family:monospace">${formatTime(sec)}</span></div>`; }
         modal.style.display = 'flex';
     }
     function closeModal(e) { if(e.target.id === 'historyModal') e.target.style.display = 'none'; }
